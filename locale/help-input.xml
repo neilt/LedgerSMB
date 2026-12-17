@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<help-documentation>
+  <entry id="1001">
+    <title>Vendor Management</title>
+    <text>
+      <h1>Creating a vendor</h1>
+      <p>Open the vendor screen from the menu.</p>
+      <p>Enter the vendor name and address, then save the record.</p>
+      <h2>Payment details</h2>
+      <p>Payment terms can be configured on the vendor record.</p>
+    </text>
+  </entry>
+</help-documentation>
