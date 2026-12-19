@@ -1,13 +1,302 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <help-documentation>
-  <entry id="1001">
-    <title>Vendor Management</title>
+  <!--
+    LedgerSMB searchable-help source corpus.
+    Menu labels are taken from locale/menu.xml in the searchable_help branch.
+    Procedural material is synthesized from the LedgerSMB development book at
+    https://book.ledgersmb.org/dev/split-book/ (DRAFT / WORK IN PROGRESS).
+    This is source XML for bin/embed-xml.pl; it intentionally contains no
+    generated <passages> or <embedding> elements.
+  -->
+  <entry id="2001">
+    <title>Getting started: first login and company setup</title>
     <text>
-      <h1>Creating a vendor</h1>
-      <p>Open the vendor screen from the menu.</p>
-      <p>Enter the vendor name and address, then save the record.</p>
-      <h2>Payment details</h2>
-      <p>Payment terms can be configured on the vendor record.</p>
+      <h1>Prepare a company before entering transactions</h1>
+      <p>After the company database has been created with setup.pl and the initial administrator has been created, sign in to the company. Complete the initial configuration before entering normal sales, purchasing, or accounting activity.</p>
+      <p>Start with a suitable Chart of Accounts. LedgerSMB provides country-specific predefined charts. Select one that matches the company's jurisdiction and accounting needs, or plan to import or configure a custom chart before using the system for real transactions.</p>
+      <p>Open System → Defaults to review company-wide settings. Confirm the base currency, default country and language, company name and address, default accounts, document template directory, and default outgoing email address.</p>
+      <p>Each user can change personal settings and their own password from Preferences. An administrator-created or reset password is temporary: the user should sign in and change it promptly.</p>
+    </text>
+  </entry>
+  <entry id="2002">
+    <title>Chart of Accounts: choosing and configuring accounts</title>
+    <text>
+      <h1>Purpose of the Chart of Accounts</h1>
+      <p>The Chart of Accounts (CoA) defines how the company's financial activity is classified and summarized in reports. Account types include Asset, Liability, Equity, Equity temporary, Income, and Expense.</p>
+      <p>Open General Journal → Chart of Accounts to view and maintain accounts. A predefined chart can be used as a starting point and adapted to the company's needs. Charts are jurisdiction-specific; consult an accounting professional when the appropriate chart or account treatment is uncertain.</p>
+      <h2>Important account settings</h2>
+      <ul>
+        <li>Account number and description identify the account and explain its purpose.</li>
+        <li>Account type determines whether the account is an asset, liability, equity, income, or expense account.</li>
+        <li>AR, AP, and Inventory identify summary accounts used by the receivables, payables, and inventory subsystems.</li>
+        <li>Recon marks an account for reconciliation, such as a bank or credit-card account.</li>
+        <li>Tax identifies an account used for sales tax or VAT.</li>
+        <li>Obsolete prevents an account from being used for new activity while retaining historical transactions.</li>
+      </ul>
+      <p>Accounts also have check marks that control where they appear in selection lists, including invoice income, payment, tax, discount, inventory, and cost-of-goods-sold account selections. Configure these links consistently with the company's accounting design.</p>
+      <h2>Special accounts and defaults</h2>
+      <p>Open System → Defaults to configure the special accounts used to summarize current earnings, inventory, income, cost of goods sold, and other system-wide totals. These settings must refer to suitable accounts in the Chart of Accounts.</p>
+    </text>
+  </entry>
+  <entry id="2003">
+    <title>Set up bank accounts and credit-card accounts</title>
+    <text>
+      <h1>Use a separate general-ledger account for each bank account</h1>
+      <p>LedgerSMB represents each bank account and credit-card account with its own general-ledger account. Separate accounts make it possible to compare each financial institution's statement balance with the corresponding balance in the company's books.</p>
+      <h2>Create an account</h2>
+      <ol>
+        <li>Open General Journal → Chart of Accounts.</li>
+        <li>Open a suitable existing bank account, such as the sample checking account supplied with the selected Chart of Accounts.</li>
+        <li>For the first account, update its description to identify the actual bank account and save it.</li>
+        <li>For each additional bank or credit-card account, enter a unique account number and description, then use Save as new.</li>
+        <li>Confirm that the account is configured for reconciliation by enabling its Recon setting.</li>
+      </ol>
+      <p>Use a distinct general-ledger account for checking, savings, deposit, and credit-card accounts rather than combining several real-world accounts into one ledger account.</p>
+    </text>
+  </entry>
+  <entry id="2004">
+    <title>Create a customer or vendor contact</title>
+    <text>
+      <h1>Create the contact entity first</h1>
+      <p>Customers and vendors are based on contact entities. A contact can be a company or a person. The same entity can be used as both a customer and a vendor when the company both sells to and buys from that organization or person.</p>
+      <p>Open Contacts → Add Entity and choose the appropriate entity type, such as Company or Person. For a company, enter its legal name and country. Check the country value even when LedgerSMB has supplied a default. Tax number, sales-tax ID, and license number can be entered when applicable.</p>
+      <p>Generate a control code when desired, then save the contact. LedgerSMB can generate the control code when the record is saved if one has not already been supplied.</p>
+      <h2>Finish the contact setup</h2>
+      <p>After creating the company or person, create a customer or vendor credit account. Then attach the appropriate addresses, contact information, and notes. An address attached to the entity applies generally; an address attached to a credit account applies to that particular customer or vendor account.</p>
+    </text>
+  </entry>
+  <entry id="2005">
+    <title>Configure a customer or vendor credit account</title>
+    <text>
+      <h1>Add a credit account to an existing contact</h1>
+      <p>After creating a company or person, add a Credit Account and choose its Class as Customer or Vendor. A single contact may have more than one credit account, including both a customer account and a vendor account.</p>
+      <h2>Credit-account fields</h2>
+      <ul>
+        <li>Number identifies this account within the company. Leave it empty to have LedgerSMB generate a number when Save New is clicked.</li>
+        <li>Description identifies the account. Pay To is the name printed on checks and can distinguish multiple accounts.</li>
+        <li>Starting Date and End date define the period during which the account is valid.</li>
+        <li>Credit limit controls the maximum permitted open invoices and orders. Payment Terms specifies the number of days allowed for payment.</li>
+        <li>Discount conditions define an early-payment discount and the account used to post that discount.</li>
+        <li>AR or AP selects the receivables account for a customer or the payables account for a vendor.</li>
+        <li>Payment selects the bank account used when receiving or paying funds.</li>
+        <li>Currency and Language set the default transaction currency and communication language.</li>
+        <li>Taxes selects the applicable tax form for the customer or vendor when tax-form reporting is required.</li>
+      </ul>
+      <p>The vendor workflow is the same as the customer workflow, except that the Class is Vendor and the account uses the appropriate AP account rather than an AR account.</p>
+    </text>
+  </entry>
+  <entry id="2006">
+    <title>Search for customers, vendors, and other contacts</title>
+    <text>
+      <h1>Use Contact Search</h1>
+      <p>Open Contacts → Search to find contacts already stored in LedgerSMB.</p>
+      <p>Each search field that is filled in narrows the matching results. To list all contacts, leave the search fields empty and click Search.</p>
+      <p>Use the search results to open a contact and maintain its company or person details, credit accounts, addresses, contact information, and notes. Customer and vendor accounts are attached to the underlying contact entity.</p>
+    </text>
+  </entry>
+  <entry id="2007">
+    <title>Create goods, parts, services, and assemblies</title>
+    <text>
+      <h1>Choose the correct item type</h1>
+      <p>Open Goods &amp; Services to maintain the items used on orders and invoices. The menu provides Add Part, Add Service, Add Assembly, and Add Overhead. Use Add Part for a stocked item, Add Service for a non-stock service, and Add Assembly for an item built from other items.</p>
+      <h2>Required part information</h2>
+      <p>A part requires a unique item Number, a Description, an Inventory account, an Income account, a Cost of Goods Sold (COGS) account, and a default Sell price. The description is used as the default description on sales invoices.</p>
+      <p>Other part fields can include list price, last cost, markup percentage, unit, weight, reorder point (ROP), and warehouse bin. ROP is the threshold used to identify items that need reordering. Average Cost and On Hand are calculated values rather than ordinary editable input fields.</p>
+      <h2>Vendor and customer pricing</h2>
+      <p>The vendor section can record vendor-specific item codes, lead time, last cost, and currency. Customer-specific or price-group pricing can override the default sell price for a defined date range.</p>
+      <p>Part tax check marks determine which configured tax accounts can apply to the item when the customer or vendor has the appropriate tax setup. Services are non-stock items and use the income and expense account selections configured for services.</p>
+    </text>
+  </entry>
+  <entry id="2008">
+    <title>Organize inventory using Parts Groups</title>
+    <text>
+      <h1>Create part groups</h1>
+      <p>Part groups provide a way to categorize parts, services, and overhead items so that searches can be narrowed to a more manageable set of items.</p>
+      <p>Open Goods &amp; Services → Parts Groups. Enter a group name and save it. A group may optionally have a parent group, creating a hierarchy.</p>
+      <p>After groups have been created, the Group selection appears on the item definition screen and items can be assigned to a group. Selecting a parent group as a search filter can include items assigned to its child groups. Part groups are used for organizing searches; they do not themselves change inventory accounting.</p>
+    </text>
+  </entry>
+  <entry id="2009">
+    <title>Create and send a request for quotation (RFQ)</title>
+    <text>
+      <h1>Create an RFQ for a vendor</h1>
+      <p>Open Quotations → RFQ to create a request for quotation. An RFQ asks one or more vendors to quote on goods or services the company may purchase.</p>
+      <h2>Header information</h2>
+      <ul>
+        <li>Vendor is required and identifies the company receiving the request.</li>
+        <li>Currency specifies the intended transaction currency.</li>
+        <li>Shipping point and Ship via describe the shipping origin and expected shipping method.</li>
+        <li>RFQ number can be entered or generated by the system. Quotation date records when the request is issued.</li>
+        <li>Required by gives the intended delivery date.</li>
+        <li>Notes are included on the printed RFQ. Internal notes remain within the company and are not disclosed on the RFQ document.</li>
+      </ul>
+      <h2>Line items and delivery</h2>
+      <p>Add the item number, part number, description, quantity, unit, and any required-by date or remarks for each requested item. Save the RFQ before sending it.</p>
+      <p>Use the E-mail action to send the saved RFQ. The sender address uses the Default Email From setting. Recipient addresses can be entered or populated from the vendor's contact information. Select the document format and language before sending. Available formats depend on the installed document-output support.</p>
+      <p>The RFQ screen includes a Price field, but the book notes that the printed RFQ sent to the vendor does not show those prices. Do not assume that entering a price makes it part of the vendor-facing request.</p>
+    </text>
+  </entry>
+  <entry id="2010">
+    <title>Convert a vendor quotation or RFQ into a purchase order</title>
+    <text>
+      <h1>Continue from a saved RFQ</h1>
+      <p>After a vendor responds to an RFQ, open Quotations → Reports → RFQs and search for the saved request. Open the RFQ from the search results.</p>
+      <p>When viewing a saved RFQ, use the Purchase Order action to create a purchase order from its item information. Enter the prices quoted by the vendor and adjust the order details to match the accepted quotation and its conditions.</p>
+      <p>Save the purchase order and send it to the vendor. The purchase order records the company's acceptance of the vendor's quoted terms. Use Order Entry → Reports → Purchase Orders to search for purchase orders later.</p>
+    </text>
+  </entry>
+  <entry id="2011">
+    <title>Find and manage sales orders and purchase orders</title>
+    <text>
+      <h1>Create orders</h1>
+      <p>Open Order Entry → Sales Order to create a customer sales order. Open Order Entry → Purchase Order to create a vendor purchase order.</p>
+      <h2>Search for saved orders</h2>
+      <p>Open Order Entry → Reports → Sales Orders to search sales orders, or Order Entry → Reports → Purchase Orders to search purchase orders.</p>
+      <h2>Related order actions</h2>
+      <p>Quotations can be converted into orders. Order Entry also provides Generate and Combine functions for supported sales-order and purchase-order workflows. Shipping → Ship handles outgoing shipments, Shipping → Receive handles incoming goods, and Shipping → Transfer handles warehouse transfers.</p>
+      <p>An order records the agreed goods or services and commercial terms. An invoice records the resulting receivable or payable. Where practical, use the order-to-invoice workflow so that invoice details follow the accepted order.</p>
+    </text>
+  </entry>
+  <entry id="2012">
+    <title>Receive goods against a purchase order</title>
+    <text>
+      <h1>Record an incoming shipment</h1>
+      <p>Open Shipping → Receive. Enter the vendor in the search criteria and click Continue to list that vendor's open purchase orders.</p>
+      <p>Open the relevant order by clicking its order number. LedgerSMB displays the Receive Merchandise screen for the order. Enter the quantities actually received. The receiving workflow supports partial shipments, so an order can be received in more than one delivery.</p>
+      <p>Compare the received quantities with the ordered quantities so that the company can identify missing or excess items. The received order information is used when completing the purchasing process and matching the vendor's invoice.</p>
+    </text>
+  </entry>
+  <entry id="2013">
+    <title>Create sales invoices and vendor invoices</title>
+    <text>
+      <h1>Choose an invoice rather than a general transaction when appropriate</h1>
+      <p>For a customer sale, open Accounts Receivable → Sales Invoice. For a vendor purchase, open Accounts Payable → Vendor Invoice. Invoices can also be created from orders when the order workflow is being used.</p>
+      <p>An invoice creates a business document for the customer or vendor and can use configured parts and services to calculate sales taxes, update stock for inventory-tracked items, and post income or expenses to the appropriate general-ledger accounts. The item definitions and account links therefore need to be configured correctly before invoicing.</p>
+      <h2>When to use an AR or AP transaction</h2>
+      <p>A transaction is useful when recording a debt or payment obligation that does not fit the normal item-based invoice process, such as certain payroll or utility entries. Transactions do not provide the invoice functionality for automatic item tax calculation or inventory handling. The user must select the appropriate income or expense account and calculate applicable taxes when entering a transaction.</p>
+      <p>To locate existing sales invoices, use Accounts Receivable → Search. To locate vendor invoices, use Accounts Payable → Search.</p>
+    </text>
+  </entry>
+  <entry id="2014">
+    <title>Correct or adjust a posted invoice</title>
+    <text>
+      <h1>Do not treat a posted invoice as an editable draft</h1>
+      <p>Once an invoice is posted, only limited information can be edited. The documented editable fields are Internal notes and Sales person, when the sales-person field is available. Save those changes with Save Info.</p>
+      <p>When the amounts, discounts, or items on a posted invoice are wrong, use an appropriate credit or debit document rather than trying to rewrite the posted accounting history. The available actions in the Accounts Receivable and Accounts Payable menus include Credit Invoice, Credit Note, Debit Invoice, and Debit Note.</p>
+      <p>The appropriate correction depends on whether the original invoice has been paid and how the balance should be settled or offset. Confirm the correct accounting treatment before posting the correcting document. A credit or debit document provides an auditable adjustment to the original transaction.</p>
+    </text>
+  </entry>
+  <entry id="2015">
+    <title>Record a customer receipt or vendor payment</title>
+    <text>
+      <h1>Enter a single receipt or payment</h1>
+      <p>Open Cash &amp; Banking → Receipt to record money received from a customer. Open Cash &amp; Banking → Payment to record money paid to a vendor.</p>
+      <p>Enter search criteria to find the customer or vendor and click Continue. Select the correct account from the matching results. The cash-entry screen lists the party and transaction details and shows outstanding invoices that can be paid.</p>
+      <p>Apply the receipt or payment to the appropriate open invoice or invoices. The application calculates the transaction total from the entered allocations; the total is displayed on the screen rather than entered as a separate amount in the described workflow.</p>
+      <h2>Overpayments</h2>
+      <p>If the payment exceeds the outstanding invoices, or the customer has no outstanding invoice, record the excess as an overpayment when appropriate. The overpayment can be applied to an invoice later. Cash &amp; Banking also provides actions for using overpayments and for batch receipts, batch payments, and reversals.</p>
+    </text>
+  </entry>
+  <entry id="2016">
+    <title>Configure tax forms, including 1099-MISC and 1099-INT</title>
+    <text>
+      <h1>Tax-form reporting prerequisites</h1>
+      <p>LedgerSMB's tax-form facility supports government reporting such as the United States 1099 forms. Tax forms are jurisdiction-specific. Before running a report, make sure the required report template exists, the tax form has been configured, and each applicable customer or vendor credit account is linked to that form.</p>
+      <p>The development book identifies 1099-MISC and 1099-INT as United States templates that may be supplied when they were loaded during company setup. Open System → Templates and inspect the Template list to confirm that the required template is present. A template formats the report; it is separate from the tax-form definition.</p>
+      <h2>Create the tax-form definition</h2>
+      <p>Open Tax Forms → Add Tax Form. Select the country and enter a Description that will appear in selection lists. Select by Default controls whether the Tax form check mark is selected by default on invoices. Accrual Basis controls whether reporting uses the invoice date rather than the payment date.</p>
+      <p>Use Tax Forms → List Tax Forms to review or edit existing definitions. Configure a separate form for each relevant reporting requirement or jurisdiction.</p>
+    </text>
+  </entry>
+  <entry id="2017">
+    <title>Run a tax-form report and troubleshoot missing 1099 choices</title>
+    <text>
+      <h1>Link vendors and invoices to the tax form</h1>
+      <p>Open the vendor's or customer's Credit Account and select the applicable tax form in its Taxes field. The credit-account setting associates that account with the form. On invoices, use the Tax form check mark to include or exclude invoice lines from tax-form reporting.</p>
+      <h2>Print or report the tax form</h2>
+      <p>Open Tax Forms → Reports. Select the tax form and enter the applicable customer number, vendor number, and date range. The report options determine which activity is included.</p>
+      <p>Cash-basis reporting includes an invoice when cash is received. Accrual-basis reporting uses the invoice date instead of the payment date. Confirm with an accountant or tax authority that the required reporting basis is appropriate for the company's filing obligation.</p>
+      <h2>If the report has no tax-form choices or no reportable data</h2>
+      <ol>
+        <li>Open System → Templates and confirm that the required output template, such as 1099-MISC or 1099-INT, is installed.</li>
+        <li>Open Tax Forms → List Tax Forms and confirm that a tax-form definition exists for the correct country and reporting type. Create one with Add Tax Form if needed.</li>
+        <li>Open each applicable vendor or customer credit account and check its Taxes selection.</li>
+        <li>Review the invoices and confirm that the Tax form check mark is enabled for the lines that should be reported.</li>
+        <li>Check the report's form, party, date-range, and cash-versus-accrual criteria.</li>
+      </ol>
+      <p>A report template alone does not create a tax-form definition or associate vendors with that form. All of these setup steps are distinct prerequisites.</p>
+    </text>
+  </entry>
+  <entry id="2018">
+    <title>Configure company-wide System Defaults</title>
+    <text>
+      <h1>Open System Defaults</h1>
+      <p>Open System → Defaults to configure values used throughout the company database.</p>
+      <h2>Settings to review</h2>
+      <ul>
+        <li>Base currency identifies the company's operating currency.</li>
+        <li>Default country and Default language provide defaults for country and language selection.</li>
+        <li>Company Name, Company Address, Company Phone, and Company Fax are used on printed and emailed invoices.</li>
+        <li>Default Email From supplies the sender address for outgoing system email and should be configured for invoice and document email.</li>
+        <li>Templates directory selects the document template set used for printed or emailed output.</li>
+        <li>Default accounts preselect inventory, income, and expense accounts in relevant screens.</li>
+        <li>Foreign-exchange gain and loss accounts receive currency revaluation differences.</li>
+        <li>Item numbering sequences control identifiers for invoices, sales orders, vendor invoices, quotations, RFQs, parts, and other records.</li>
+      </ul>
+      <p>Some settings affect future documents or newly created records. Review the accounting impact before changing defaults in a live company database.</p>
+    </text>
+  </entry>
+  <entry id="2019">
+    <title>Reconcile a bank account and import bank statements</title>
+    <text>
+      <h1>Bank reconciliation</h1>
+      <p>Open Cash &amp; Banking → Reconciliation to work with a bank reconciliation. Reconciliation compares the bank statement with ledger activity for the selected account.</p>
+      <h2>Statement import formats</h2>
+      <p>The development book identifies these bank-statement import formats: OFX Bank statement, ISO 20022 CAMT.053 customer statement, PayPal CSV with column names, and PayPal CSV using column numbers without headings.</p>
+      <p>The documented default CSV-with-header format uses the columns cleared_date, amount, scn, and type. The scn value represents the Source Coding Number.</p>
+      <p>Other bank formats may require a custom importer. The development book marks portions of the detailed reconciliation procedure as work in progress, so consult the installed version's screen behavior and local procedures for exact matching and approval steps.</p>
+    </text>
+  </entry>
+  <entry id="2020">
+    <title>Create users, assign roles, and manage access</title>
+    <text>
+      <h1>Create a LedgerSMB user</h1>
+      <p>Open System → Users. The current user must have sufficient authorization to create or maintain users. Enter a unique Username, password, first name, last name, employee number, and country as required by the screen.</p>
+      <p>Database users are a global resource. A username created for one company database may be used to access multiple company databases, but the username cannot be independently created again for a different person in another company database.</p>
+      <h2>Roles and authorization</h2>
+      <p>Use the user-management screen to assign the application roles the person needs and remove roles that are no longer appropriate. Roles control which operations the user can perform. When separation of duties is enabled, users who enter transactions and users who approve or post transactions should have appropriately different roles.</p>
+      <h2>Password and access maintenance</h2>
+      <p>An initial or reset password is valid for 24 hours unless the user signs in and changes it. Each user can change their own preferences and password from Preferences. Removing a user from a company revokes access to that company; it does not necessarily delete the database-level login from the PostgreSQL cluster.</p>
+    </text>
+  </entry>
+  <entry id="2021">
+    <title>Find outstanding sales and vendor invoices</title>
+    <text>
+      <h1>Accounts Receivable reports</h1>
+      <p>Open Accounts Receivable → Search to find sales invoices. Open Accounts Receivable → Reports → Outstanding to review outstanding customer invoices, Accounts Receivable → Reports → AR Aging to review aging balances, or Accounts Receivable → Reports → Customer History to review customer transaction history.</p>
+      <h2>Accounts Payable reports</h2>
+      <p>Open Accounts Payable → Search to find vendor invoices. Open Accounts Payable → Reports → Outstanding to review outstanding vendor invoices, Accounts Payable → Reports → AP Aging to review aging balances, or Accounts Payable → Reports → Vendor History to review vendor transaction history.</p>
+      <p>Use appropriate date, customer, vendor, and status criteria to limit report results. The reports provide different views of open balances and transaction history; an aging report is not the same as a complete list of all invoices.</p>
+    </text>
+  </entry>
+  <entry id="2022">
+    <title>Run general-ledger and financial reports</title>
+    <text>
+      <h1>Search general-ledger transactions</h1>
+      <p>Open General Journal → Search to find general-ledger activity. Use the available criteria to narrow the results to the required period, account, or transaction.</p>
+      <h2>Financial statements</h2>
+      <p>Open General Journal → Reports → Trial Balance for account balances, General Journal → Reports → Income Statement for income and expense activity, and General Journal → Reports → Balance Sheet for assets, liabilities, and equity.</p>
+      <p>The Chart of Accounts and its account classifications determine how balances are grouped and presented. If reports do not summarize accounts as expected, review the account types, account hierarchy, summary-account settings, and special accounts configured under System → Defaults.</p>
+    </text>
+  </entry>
+  <entry id="2023">
+    <title>Enter inventory adjustments and review inventory activity</title>
+    <text>
+      <h1>Inventory entry</h1>
+      <p>Open Goods &amp; Services → Enter Inventory to enter an inventory adjustment. Use the correct item and quantity information and follow the company's inventory-count and approval procedures.</p>
+      <h2>Inventory reports</h2>
+      <p>Open Goods &amp; Services → Reports → Inventory &amp; COGS for inventory and cost-of-goods-sold activity, or Goods &amp; Services → Reports → Inventory Activity for inventory movement history.</p>
+      <p>The On Hand quantity shown on a part is calculated from inventory activity. For financial reporting, inventory values also depend on the Inventory and COGS accounts assigned to the item and on the posting of the related transactions.</p>
     </text>
   </entry>
 </help-documentation>
