@@ -41,10 +41,10 @@ sub embed_batch {
         push @mask_flat, @{$batch_masks->[$b]};
         push @type_flat, (0) x $seq;
     }
-    my $ids = PDL::pdl(PDL::longlong(), \@ids_flat)->reshape($seq, $batch);
-    my $mask = PDL::pdl(PDL::longlong(), \@mask_flat)->reshape($seq, $batch);
-    my $types = PDL::pdl(PDL::longlong(), \@type_flat)->reshape($seq, $batch);
-    my $result = $self->{session}->run({
+    my $ids   = PDL::longlong(\@ids_flat)->reshape($seq, $batch);
+    my $mask  = PDL::longlong(\@mask_flat)->reshape($seq, $batch);
+    my $types = PDL::longlong(\@type_flat)->reshape($seq, $batch);
+        my $result = $self->{session}->_xs_run({
         input_ids => $ids,
         attention_mask => $mask,
         token_type_ids => $types,
