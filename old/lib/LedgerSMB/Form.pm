@@ -57,7 +57,7 @@ Deprecated
 
 =cut
 
-package Form;
+package LedgerSMB::Form;
 
 use charnames qw(:full);
 use open ':utf8';
@@ -541,7 +541,7 @@ sub _redirect {
         return;
     }
 
-    my $form = Form->new($argv);
+    my $form = LedgerSMB::Form->new($argv);
     $form->{$_} = $self->{$_} for (
         qw( dbh login favicon stylesheet titlebar password vc header ),
         grep { /^_/ and $_ ne '__action' } keys %$self
@@ -556,10 +556,10 @@ sub _redirect {
         $form->db_init( \%myconfig );
     }
 
-    $lsmb_legacy::form = $form;
+    $LedgerSMB::legacy::form = $form;
     require "old/bin/$script";
 
-    my $ref = qualify_to_ref $form->{__action}, 'lsmb_legacy';
+    my $ref = qualify_to_ref $form->{__action}, 'LedgerSMB::legacy';
     &{ *{$ref} };
 
 }
@@ -1268,14 +1268,15 @@ sub is_allowed_role {
     return $access;
 }
 
-=item $form->update_balance($dbh, $table, $field, $where, $value);
+=item $form->update_balance($dbh, $table, $field, $where_name, $where_value, $value);
 
 B<WARNING>: This is a dangerous private function.  All apps calling it must be
 careful to avoid SQL injection issues.
 
 If $value is set, sets the value of $field in $table to the sum of the current
 stored value and $value.  In order to not annihilate the values in $table,
-$where must contain a WHERE clause that limits the UPDATE to a single row.
+$where_name names the condition column and $where_value is its required value.
+The condition must limit the UPDATE to a single row.
 
 =cut
 
@@ -1284,30 +1285,31 @@ sub update_balance {
     # This is a dangerous private function.  All apps calling it must
     # be careful to avoid SQL injection issues
 
-    my ( $self, $dbh, $table, $field, $where, $value ) = @_;
+    my ( $self, $dbh, $table, $field, $where_name, $where_value, $value ) = @_;
 
 
     $table = $dbh->quote_identifier($table);
     $field = $dbh->quote_identifier($field);
+    $where_name = $dbh->quote_identifier($where_name);
     # if we have a value, go do it
     if ($value) {
 
         # retrieve balance from table
-        my $query = "SELECT $field FROM $table WHERE $where FOR UPDATE";
-        my ($balance) = $dbh->selectrow_array($query);
-
-        $balance = $dbh->quote($balance + $value);
+        my $query = "SELECT $field FROM $table WHERE $where_name = ? FOR UPDATE";
+        my ($balance) = $dbh->selectrow_array($query, undef, $where_value);
 
         # update balance
-        $query = "UPDATE $table SET $field = $balance WHERE $where";
-        $dbh->do($query) || $self->dberror($query);
+        $query = "UPDATE $table SET $field = ? WHERE $where_name = ?";
+
+        $balance += $value;
+        $dbh->do($query, undef, $balance, $where_value) || $self->dberror($query);
     }
 }
 
 =item $form->add_shipto($id, $is_oe);
 
 Inserts a new location_id reference into the table new_shipto, using the
-Form->{shiptolocationid} property.
+LedgerSMB::Form->{shiptolocationid} property.
 
 $is_oe determines whether the locaation is linked with a transaction or an oe.
 
@@ -2840,7 +2842,7 @@ sub save_intnotes {
 
 Updates the defaults entry for the setting $fld following rules specified by
 the existing value and returns the processed value that results.  If $form is
-false, such as the case when invoked as "Form::update_defaults('',...)", $dbh is
+false, such as the case when invoked as "LedgerSMB::Form::update_defaults('',...)", $dbh is
 used as the handle.  When $form is set, it uses $form->{dbh}, initialising the
 connection if it does not yet exist.  The entry $fld must exist prior to
 executing this function and this update function does not handle the general

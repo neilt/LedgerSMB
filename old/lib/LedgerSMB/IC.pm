@@ -37,7 +37,7 @@ LedgerSMB::IC - Inventory Control backend
 #
 #======================================================================
 
-package IC;
+package LedgerSMB::IC;
 
 use Log::Any;
 use LedgerSMB::File;
@@ -849,7 +849,7 @@ sub adjust_inventory {
         # adjust parts onhand
         $form->update_balance(
             $dbh, "parts", "onhand",
-            qq|id = $ref->{id}|,
+            'id', $ref->{id},
             $qty * $ref->{qty} * -1
         );
     }
@@ -857,7 +857,7 @@ sub adjust_inventory {
     $sth->finish;
 
     # update assembly
-    $form->update_balance( $dbh, "parts", "onhand", qq|id = $id|, $qty );
+    $form->update_balance( $dbh, "parts", "onhand", 'id', $id, $qty );
 
 }
 
