@@ -24,9 +24,35 @@ OpenAI, Cohere, Anthropic and others have network APIs to do the same functions.
 
 We expect the model chosen (`all-MiniLM-L6-v2`), for the prototype, might not match LSMB's needs.  For an extreme example, models trained on old english poetry will not work well with modern accounting terms and usage. We picked a generic model to start with, but may need to change or create our own models once we see the performance and quality in our usage.
 
+## Ubuntu 26.04 LTS Testing Configuration
+
+None of the semantic help required libs have been added to any of the installation code.
+
+For testing the prototype you will need to have a fully functioning 1.14 dev docker install and then add the following to the running docker images:
+
+```bash
+# Searchable Help Postgres specific libs
+docker exec -it -u 0 ldmaster_db apt update -y
+docker exec -it -u 0 ldmaster_db apt upgrade -y
+docker exec -it -u 0 ldmaster_db apt -y install postgresql-19-pgvector
+
+# Searchable Help LSMB specific libs
+docker exec -it -u 0 ldmaster_lsmb apt -y install perl cpanminus pdl pkg-config gcc g++ make libonnxruntime-dev libcrypt-dev libextutils-cppguess-perl
+docker exec -it -u 0 ldmaster_lsmb apt -y install libxml-perl
+docker exec -it -u 0 ldmaster_lsmb cpanm Getopt::Long
+docker exec -it -u 0 ldmaster_lsmb cpanm PDL::ML::Engine::ONNX
+
+docker exec -it -u 0 ldmaster_lsmb bash -c $'mkdir -p models/all-MiniLM-L6-v2'
+docker exec -it -u 0 ldmaster_lsmb bash -c $'cd models/all-MiniLM-L6-v2 && wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx'
+docker exec -it -u 0 ldmaster_lsmb bash -c $'cd models/all-MiniLM-L6-v2 && wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/vocab.txt'
+docker exec -it -u 0 ldmaster_lsmb bash -c $'cd models/all-MiniLM-L6-v2 && wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json' #
+docker exec -it -u 0 ldmaster_lsmb bash -c $'cd models/all-MiniLM-L6-v2 && wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json'
+
+```
+
 ## Initial Sentence Embedding Transformer Models
 
-The `models` directory contains the sentence transformers used for semantic search help.
+The `models` directory should now contain the sentence transformers used for semantic search help.
 
 For example:
 
@@ -37,19 +63,6 @@ total 87M
 -rw-r--r-- 1 root  87M Dec 19 13:42 model.onnx
 -rw-r--r-- 1 root 456K Dec 19 13:42 tokenizer.json
 -rw-r--r-- 1 root 227K Dec 19 13:42 vocab.txt
-
-```
-
-These models have to be downloaded in order to used by LedgerSMB.  Initially we will be using the 384 dimension `all-MiniLM-L6-v2` model available from `huggingface.co`
-
-Use the following code to download:
-
-```bash
-cd ledgersmb/models/all-MiniLM-L6-v2
-wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/onnx/model.onnx
-wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/vocab.txt
-wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/tokenizer.json
-wget https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config.json
 
 ```
 
